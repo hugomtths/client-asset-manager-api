@@ -1,0 +1,25 @@
+from sqlalchemy import Column, Integer, String, Float, DateTime
+from sqlalchemy.sql import func
+from app.core.database import Base
+
+class Cliente(Base):
+    __tablename__ = "clientes"
+
+    id = Column(Integer, primary_key=True, index=True)
+    cliente_nome = Column(String, nullable=False)
+    cliente_email = Column(String, unique=True, index=True, nullable=False)
+    tipo_solicitacao = Column(String, nullable=False)
+    valor_patrimonio = Column(Float, nullable=False)
+
+    status = Column(String, default="Aguardando Análise")
+    prioridade = Column(String, nullable=True)
+
+    criado_em = Column(DateTime(timezone=True), server_default=func.now())
+
+class WebhookEvent(Base):
+    __tablename__ = "webhook_events"
+
+    id = Column(Integer, primary_key=True, index=True)
+    event_id = Column(String, unique=True, index=True, nullable=False)
+    processado_em = Column(DateTime(timezone=True), server_default=func.now())
+   
