@@ -9,7 +9,7 @@ from alembic import context
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from app.core.database import Base, SQLALCHEMY_DATABASE_URL
-from app.models import models
+from app.models import webhook
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

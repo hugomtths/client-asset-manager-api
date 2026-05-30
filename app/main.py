@@ -1,13 +1,14 @@
 from fastapi import FastAPI
-from app.core.database import engine
-from app.models import models
+from app.api.routers import router
 
 app = FastAPI(
-    title="Client Asset Manager API",
-    description="API para gerenciamento de clientes e seus ativos",
-    version="1.0.0",
+    title="Client Asset Manager API - Pipefy Integration",
+    description="API para gerenciamento de clientes e webhooks",
+    version="1.0.0"
 )
 
+app.include_router(router)
+
 @app.get("/")
-def heath_check():
-    return {"status": "online", "message": "Client Asset Manager API is running!"}
+def health_check():
+    return {"status": "online", "message": "API rodando!"}
