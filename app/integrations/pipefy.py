@@ -51,3 +51,32 @@ class PipefyIntegration:
         logger.warning(f"SIMULAÇÃO - Enviando payload para o Pipefy: {payload}")
         
         return True
+    
+    def _build_update_card_field_mutation(self, card_id: str, field_id: str, new_value: str) -> Dict[str, Any]:
+        mutation = """
+        mutation UpdateCardField($card_id: ID!, $field_id: ID!, $new_value: String!) {
+          updateCardField(
+            input: {
+              card_id: $card_id
+              field_id: $field_id
+              new_value: $new_value
+            }
+          ) {
+            card {
+              id
+            }
+          }
+        }
+        """
+        variables = {
+            "card_id": card_id,
+            "field_id": field_id,
+            "new_value": str(new_value)
+        }
+        
+        return {"query": mutation, "variables": variables}
+
+    def simular_atualizacao_card(self, card_id: str, field_id: str, new_value: str) -> bool:
+        payload = self._build_update_card_field_mutation(card_id, field_id, new_value)
+        logger.warning(f"SIMULAÇÃO - Enviando payload para o Pipefy (Update): {payload}")
+        return True
